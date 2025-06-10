@@ -1,0 +1,64 @@
+#
+# Copyright 2025 Rockchip Limited
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+type rk1820_firmware_update_server, domain;
+type rk1820_firmware_update_server_exec, exec_type, vendor_file_type, file_type;
+type hugetlbfs_t, fs_type, tmpfs_type;
+type vendor_rk1820_data_dir, file_type, data_file_type;
+type vendor_rk1820_data_file, file_type, data_file_type;
+init_daemon_domain(rk1820_firmware_update_server);
+
+dontaudit rk1820_firmware_update_server sysfs:file rw_file_perms;
+dontaudit rk1820_firmware_update_server sysfs:dir rw_file_perms;
+allow rk1820_firmware_update_server proc:file r_file_perms;
+allow rk1820_firmware_update_server self:capability sys_admin;
+allow rk1820_firmware_update_server rk1820_data_file:file { write read };
+allow rk1820_firmware_update_server pcie_upgrade_tool_exec:file entrypoint;
+allow rk1820_firmware_update_server hugetlbfs_t:file { map read write open };
+allow rk1820_firmware_update_server unlabeled:file { map read write open};
+
+allow rk1820_firmware_update_server kmsg_debug_device:chr_file { getattr open write ioctl };
+allow rk1820_firmware_update_server sysfs_net:file r_file_perms;
+allow rk1820_firmware_update_server sysfs_net:lnk_file r_file_perms;
+allow rk1820_firmware_update_server sysfs_net:dir r_dir_perms;
+
+# Entrypoint permissions
+allow rk1820_firmware_update_server pcie_upgrade_tool_exec:file entrypoint;
+
+# SysFS access
+allow rk1820_firmware_update_server {
+    sysfs_dev
+}:file r_file_perms;
+
+# ProcFS access
+allow rk1820_firmware_update_server {
+    proc_meminfo
+}:file r_file_perms;
+
+
+allow rk1820_firmware_update_server vendor_rk1820_data_dir:dir {
+    write create add_name remove_name search create
+};
+allow rk1820_firmware_update_server vendor_rk1820_data_file:file {
+    create write unlink
+};
+allow rk1820_firmware_update_server vendor_rk1820_data_dir:file {
+    write create open getattr read unlink
+};
+
+
+# PCIe device node access
+allow rk1820_firmware_update_server pcie_device:chr_file { read write ioctl map open };
