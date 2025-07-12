@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-on boot
+on post-fs-data
     mkdir /data/vendor/rknn 0755 system system
     restorecon_recursive /data/vendor/rknn
     chmod 0666 /dev/pcie-rkep-0000:31:00.0
@@ -28,7 +28,6 @@ on boot
     chown root system /dev/pcie-rkep-0003:31:00.0
     chmod 0666 /dev/pcie-rkep-0003:31:00.0
     start rk1820_firmware_update_server
-
 
 service rk1820_firmware_update_server /vendor/bin/pcie_upgrade_tool uf vendor/etc/rk1820/update.img /data/vendor/rknn/
     class main

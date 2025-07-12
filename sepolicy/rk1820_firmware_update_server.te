@@ -62,3 +62,4 @@ allow rk1820_firmware_update_server vendor_rk1820_data_dir:file {
 
 # PCIe device node access
 allow rk1820_firmware_update_server pcie_device:chr_file { read write ioctl map open };
+get_prop(rk1820_firmware_update_server, vendor_rk1820_prop);

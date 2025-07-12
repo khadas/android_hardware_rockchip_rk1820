@@ -16,6 +16,11 @@
 # rk1820_firmware_update_server
 /vendor/bin/pcie_upgrade_tool u:object_r:rk1820_firmware_update_server_exec:s0
 
+# npu_transfer
+/vendor/bin/npu_transfer_proxy u:object_r:npu_transfer_proxy_exec:s0
+/dev/socket/transfer_proxy                      u:object_r:transfer_proxy_socket:s0
+/dev/pcie-dev                                   u:object_r:pcie_device:s0
+
 /dev/hugepages(/.*)?          u:object_r:hugetlbfs_t:s0
 /dev/hugepages-*              u:object_r:hugetlbfs_t:s0
 /anon_hugepage                u:object_r:hugetlbfs_t:s0
