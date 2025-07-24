@@ -27,6 +27,8 @@ on post-fs-data
     chmod 0666 /dev/pcie-rkep-0002:21:00.0
     chown root system /dev/pcie-rkep-0003:31:00.0
     chmod 0666 /dev/pcie-rkep-0003:31:00.0
+    chown root system /dev/pcie-rkep-0004:41:00.0
+    chmod 0666 /dev/pcie-rkep-0004:41:00.0
     start rk1820_firmware_update_server
 
 service rk1820_firmware_update_server /vendor/bin/pcie_upgrade_tool uf vendor/etc/rk1820/update.img /data/vendor/rknn/
