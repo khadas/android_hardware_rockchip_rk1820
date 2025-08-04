@@ -26,17 +26,13 @@ dontaudit rk1820_firmware_update_server sysfs:dir rw_file_perms;
 allow rk1820_firmware_update_server proc:file r_file_perms;
 allow rk1820_firmware_update_server self:capability sys_admin;
 allow rk1820_firmware_update_server rk1820_data_file:file { write read };
-allow rk1820_firmware_update_server pcie_upgrade_tool_exec:file entrypoint;
 allow rk1820_firmware_update_server hugetlbfs_t:file { map read write open };
 allow rk1820_firmware_update_server unlabeled:file { map read write open};
 
 allow rk1820_firmware_update_server kmsg_debug_device:chr_file { getattr open write ioctl };
-allow rk1820_firmware_update_server sysfs_net:file r_file_perms;
+allow rk1820_firmware_update_server sysfs_net:file { open write read getattr ioctl };
 allow rk1820_firmware_update_server sysfs_net:lnk_file r_file_perms;
 allow rk1820_firmware_update_server sysfs_net:dir r_dir_perms;
-
-# Entrypoint permissions
-allow rk1820_firmware_update_server pcie_upgrade_tool_exec:file entrypoint;
 
 # SysFS access
 allow rk1820_firmware_update_server {
@@ -48,7 +44,6 @@ allow rk1820_firmware_update_server {
     proc_meminfo
 }:file r_file_perms;
 
-
 allow rk1820_firmware_update_server vendor_rk1820_data_dir:dir {
     write create add_name remove_name search create
 };
@@ -59,7 +54,28 @@ allow rk1820_firmware_update_server vendor_rk1820_data_dir:file {
     write create open getattr read unlink
 };
 
-
 # PCIe device node access
 allow rk1820_firmware_update_server pcie_device:chr_file { read write ioctl map open };
+
+# USB device node access
+allow rk1820_firmware_update_server usb_device:chr_file { read write ioctl map open getattr };
+allow rk1820_firmware_update_server usb_device:dir { read open getattr search };
+allow rk1820_firmware_update_server sysfs_plat_usb:dir { read open getattr search };
+allow rk1820_firmware_update_server sysfs_plat_usb:file { open read write getattr };
+allow rk1820_firmware_update_server device:dir { open read search };
+
+# USB sysfs access (use generic sysfs since sysfs_usb is not available)
+allow rk1820_firmware_update_server sysfs:dir { read open getattr search };
+allow rk1820_firmware_update_server sysfs:file { read open getattr };
+allow rk1820_firmware_update_server sysfs:lnk_file { read getattr };
+
+# Netlink socket permissions for device events
+allow rk1820_firmware_update_server rk1820_firmware_update_server:netlink_kobject_uevent_socket { create bind setopt read };
+
+# Allow execution of same-type binaries (pcie_upgrade_tool, etc.)
+allow rk1820_firmware_update_server rk1820_firmware_update_server_exec:file { execute execute_no_trans };
+
+# Allow execution of system utilities (lspci, etc.)
+allow rk1820_firmware_update_server vendor_toolbox_exec:file { execute execute_no_trans };
+
 get_prop(rk1820_firmware_update_server, vendor_rk1820_prop);

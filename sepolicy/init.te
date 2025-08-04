@@ -15,3 +15,9 @@
 #
 # Allow init to execute vendor files when starting vendor services
 allow init vendor_file:file execute;
+
+# Allow init to execute firmware update tools
+allow init rk1820_firmware_update_server_exec:file execute;
+
+# Allow init to set/clear USB detection properties
+allow init vendor_rk1820_prop:property_service set;

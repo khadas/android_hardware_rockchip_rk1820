@@ -16,3 +16,4 @@
 #for rk1820_tools
 persist.vendor.rk1820.                     u:object_r:vendor_rk1820_prop:s0
 persist.vendor.npu.inactivity.sleep.secs           u:object_r:vendor_rk1820_prop:s0
+persist.vendor.rk1820.usbdet                     u:object_r:vendor_rk1820_prop:s0

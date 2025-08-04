@@ -21,6 +21,8 @@ BOARD_SEPOLICY_DIRS += \
 
 PRODUCT_PACKAGES += \
     pcie_upgrade_tool \
+    upgrade_tool \
+    rknn_upgrade_tool \
     update_img \
     npu_transfer_proxy
 

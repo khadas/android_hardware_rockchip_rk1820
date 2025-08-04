@@ -26,6 +26,28 @@ cc_prebuilt_binary {
     vendor: true,
 }
 
+cc_prebuilt_binary {
+    name: "upgrade_tool",
+    srcs: ["upgrade_tool"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_binary {
+    name: "rknn_upgrade_tool",
+    srcs: ["rknn_upgrade_tool"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
 prebuilt_etc {
     name: "update_img",
     vendor: true,

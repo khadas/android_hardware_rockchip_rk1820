@@ -15,7 +15,7 @@
 #
 
 on post-fs-data
-    mkdir /data/vendor/rknn 0755 system system
+    mkdir /data/vendor/rknn 0755 root root
     restorecon_recursive /data/vendor/rknn
     chmod 0666 /dev/pcie-rkep-0000:31:00.0
     chown root system /dev/pcie-rkep-0000:31:00.0
@@ -29,14 +29,31 @@ on post-fs-data
     chmod 0666 /dev/pcie-rkep-0003:31:00.0
     chown root system /dev/pcie-rkep-0004:41:00.0
     chmod 0666 /dev/pcie-rkep-0004:41:00.0
+
     start rk1820_firmware_update_server
 
-service rk1820_firmware_update_server /vendor/bin/pcie_upgrade_tool uf vendor/etc/rk1820/update.img /data/vendor/rknn/
+# USB detection trigger - start service when USB device is added (prop=1)
+# on property:persist.vendor.rk1820.usbdet=1
+    #start rk1820_usb_reset
+
+service rk1820_firmware_update_server /vendor/bin/rknn_upgrade_tool
     class main
-    user system
+    user root
     group root
     stdio_to_kmsg
     capabilities SYS_ADMIN SYS_RAWIO
     seclabel u:r:rk1820_firmware_update_server:s0
     oneshot
     disabled
+
+# USB reset service - use rknn_upgrade_tool with --usb-detect parameter
+service rk1820_usb_reset /vendor/bin/rknn_upgrade_tool --usb-detect
+    class main
+    user root
+    group root
+    stdio_to_kmsg
+    capabilities SYS_ADMIN SYS_RAWIO
+    seclabel u:r:rk1820_firmware_update_server:s0
+    oneshot
+    disabled
+

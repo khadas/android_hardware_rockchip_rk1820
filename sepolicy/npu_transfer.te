@@ -25,6 +25,10 @@ allow npu_transfer_proxy sysfs:dir { read open getattr };
 
 allow npu_transfer_proxy usb_device:dir r_dir_perms;
 allow npu_transfer_proxy usb_device:chr_file rw_file_perms;
+allow npu_transfer_proxy sysfs_plat_usb:dir { read open getattr search };
+allow npu_transfer_proxy sysfs_plat_usb:file { open read write getattr };
+allow npu_transfer_proxy sysfs_bus_usb:dir { open read search };
+
 allow npu_transfer_proxy npu_transfer_proxy:tcp_socket { create connect getopt setopt read write };
 allow npu_transfer_proxy npu_transfer_proxy:capability { net_raw sys_admin};
 allow npu_transfer_proxy port:tcp_socket { name_connect };

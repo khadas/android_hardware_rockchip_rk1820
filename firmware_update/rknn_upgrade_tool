@@ -1,0 +1,33 @@
+#!/vendor/bin/sh
+
+export LIBUSB_DEBUG=4
+
+USB_PVID=2207:180b
+PCIE_PVID=1d87:182a
+
+UPGRADE_TOOL_PCIE=/vendor/bin/pcie_upgrade_tool
+UPGRADE_TOOL=/vendor/bin/upgrade_tool
+FIRMWARE_PATH=/vendor/etc/rk1820/update.img
+
+
+USB_DEVICES=$(lsusb | grep "$USB_PVID")
+if [ -n "$USB_DEVICES" ]; then
+	$UPGRADE_TOOL ufx $FIRMWARE_PATH
+	exit 0
+fi
+
+if [ "$1" = "--usb-detect" ]; then
+    # 执行 USB 复位操作
+    echo "usb detect. skip pcie upgrade check"
+    exit 0
+fi
+
+PCIE_DEVICES=$(toybox_vendor lspci -n | grep "$PCIE_PVID")
+if [ -n "$PCIE_DEVICES" ]; then
+    $UPGRADE_TOOL_PCIE uf $FIRMWARE_PATH /data/vendor/rknn/
+    exit 0
+fi
+
+echo "No found rknn devices"
+exit -1
+
