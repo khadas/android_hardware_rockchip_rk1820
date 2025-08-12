@@ -18,7 +18,7 @@
 /vendor/bin/upgrade_tool u:object_r:rk1820_firmware_update_server_exec:s0
 /vendor/bin/rknn_upgrade_tool u:object_r:rk1820_firmware_update_server_exec:s0
 # npu_transfer
-/vendor/bin/npu_transfer_proxy u:object_r:npu_transfer_proxy_exec:s0
+/vendor/bin/npu_transfer_proxy u:object_r:rk1820_firmware_update_server_exec:s0
 
 # Unified RKNN upgrade tool (support both naming conventions)
 # /vendor/bin/rknn_upgrade_tool u:object_r:rknn_upgrade_tool_exec:s0

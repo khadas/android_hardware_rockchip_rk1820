@@ -18,7 +18,6 @@ cc_prebuilt_binary {
     name: "npu_transfer_proxy",
     srcs: ["npu_transfer_proxy"],
 
-    init_rc: ["init.npu_transfer_proxy.rc"],
     strip: {
         none: true,
     },

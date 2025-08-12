@@ -79,3 +79,77 @@ allow rk1820_firmware_update_server rk1820_firmware_update_server_exec:file { ex
 allow rk1820_firmware_update_server vendor_toolbox_exec:file { execute execute_no_trans };
 
 get_prop(rk1820_firmware_update_server, vendor_rk1820_prop);
+
+# NPU transfer proxy related permissions (from npu_transfer.te)
+# Debug and logging
+allow rk1820_firmware_update_server kmsg_debug_device:chr_file { getattr open write ioctl };
+
+# Network and sysfs access
+allow rk1820_firmware_update_server sysfs_net:file r_file_perms;
+allow rk1820_firmware_update_server sysfs_net:lnk_file r_file_perms;
+allow rk1820_firmware_update_server sysfs_net:dir r_dir_perms;
+allow rk1820_firmware_update_server sysfs:dir { read open getattr };
+
+# USB device access
+allow rk1820_firmware_update_server usb_device:dir r_dir_perms;
+allow rk1820_firmware_update_server usb_device:chr_file rw_file_perms;
+allow rk1820_firmware_update_server sysfs_plat_usb:dir { read open getattr search };
+allow rk1820_firmware_update_server sysfs_plat_usb:file { open read write getattr };
+allow rk1820_firmware_update_server sysfs_bus_usb:dir { open read search };
+
+# TCP socket and network capabilities
+allow rk1820_firmware_update_server self:tcp_socket { create connect getopt setopt read write };
+allow rk1820_firmware_update_server self:capability { net_raw };
+allow rk1820_firmware_update_server port:tcp_socket { name_connect };
+allow rk1820_firmware_update_server fwmarkd_socket:sock_file { write };
+allow rk1820_firmware_update_server init:unix_stream_socket { connectto };
+
+# Netlink socket
+allow rk1820_firmware_update_server self:netlink_kobject_uevent_socket { setopt bind create read };
+
+# File execution and sysfs access
+allow rk1820_firmware_update_server vendor_file:file { execute_no_trans };
+allow rk1820_firmware_update_server sysfs_wake_lock:file { open read write };
+allow rk1820_firmware_update_server self:capability2 { block_suspend };
+
+# System file access
+allow rk1820_firmware_update_server sysfs_dev:file { open read getattr };
+allow rk1820_firmware_update_server sysfs:file { open read getattr };
+allow rk1820_firmware_update_server kernel:file { open read getattr };
+allow rk1820_firmware_update_server kernel:dir { open read search };
+allow rk1820_firmware_update_server init:file { open read getattr };
+allow rk1820_firmware_update_server init:dir { open read search };
+allow rk1820_firmware_update_server device:dir { open read };
+
+# PCIe and socket device access
+allow rk1820_firmware_update_server pcie_device:chr_file { open read write ioctl map };
+allow rk1820_firmware_update_server socket_device:dir { open read write add_name create remove_name };
+allow rk1820_firmware_update_server socket_device:sock_file { open read write create unlink setattr };
+allow rk1820_firmware_update_server transfer_proxy_socket:sock_file { create write read unlink setattr };
+
+# Tool execution
+allow rk1820_firmware_update_server vendor_toolbox_exec:file { execute_no_trans };
+allow rk1820_firmware_update_server vendor_shell_exec:file { execute_no_trans };
+# allow rk1820_firmware_update_server npu_transfer_proxy_exec:file { execute execute_no_trans };
+
+# GPU device access
+allow rk1820_firmware_update_server gpu_device:chr_file { open read write map ioctl };
+allow rk1820_firmware_update_server gpu_device:dir { search };
+
+# Service manager and HAL access
+allow rk1820_firmware_update_server servicemanager:file { read };
+allow rk1820_firmware_update_server hwservicemanager:file { read };
+allow rk1820_firmware_update_server vndservicemanager:file { read };
+allow rk1820_firmware_update_server hal_gatekeeper_default:file { read };
+allow rk1820_firmware_update_server hal_thermal_default:file { read };
+allow rk1820_firmware_update_server hal_usb_gadget_default:file { read };
+allow rk1820_firmware_update_server hal_light_default:file { read };
+allow rk1820_firmware_update_server rk_output_hal:file { read };
+allow rk1820_firmware_update_server idmap:file { read };
+
+# File type auto transition for transfer_proxy socket
+file_type_auto_trans(rk1820_firmware_update_server, socket_device, transfer_proxy_socket);
+
+# Additional permissions for npu_transfer_proxy interaction
+#allow rk1820_firmware_update_server npu_transfer_proxy:process { signal };
+#allow rk1820_firmware_update_server npu_transfer_proxy:fd use;
