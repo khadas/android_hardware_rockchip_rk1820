@@ -15,8 +15,8 @@
 //
 
 cc_prebuilt_binary {
-    name: "npu_transfer_proxy",
-    srcs: ["npu_transfer_proxy"],
+    name: "rknn3_transfer_proxy",
+    srcs: ["rknn3_transfer_proxy"],
 
     strip: {
         none: true,

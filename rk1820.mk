@@ -24,6 +24,6 @@ PRODUCT_PACKAGES += \
     upgrade_tool \
     rknn_upgrade_tool \
     update_img \
-    npu_transfer_proxy
+    rknn3_transfer_proxy
 
 endif

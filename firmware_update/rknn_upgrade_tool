@@ -1,10 +1,9 @@
 #!/vendor/bin/sh
-
 USB_PVID=2207:180b
 PCIE_PVID=1d87:182a
 UPGRADE_TOOL_PCIE=/vendor/bin/pcie_upgrade_tool
 UPGRADE_TOOL=/vendor/bin/upgrade_tool
-NPU_TRANSFER_PROXY=/vendor/bin/npu_transfer_proxy
+NPU_TRANSFER_PROXY=/vendor/bin/rknn3_transfer_proxy
 FIRMWARE_PATH=/vendor/etc/rk1820/update.img
 
 # Handle USB detection mode
@@ -31,7 +30,7 @@ else
 fi
 # Wait for 3 seconds for NPU boot up
 sleep 3
-echo "Starting npu_transfer_proxy service..."
+echo "Starting rknn3_transfer_proxy service..."
 $NPU_TRANSFER_PROXY
 
 

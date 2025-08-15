@@ -80,7 +80,6 @@ allow rk1820_firmware_update_server vendor_toolbox_exec:file { execute execute_n
 
 get_prop(rk1820_firmware_update_server, vendor_rk1820_prop);
 
-# NPU transfer proxy related permissions (from npu_transfer.te)
 # Debug and logging
 allow rk1820_firmware_update_server kmsg_debug_device:chr_file { getattr open write ioctl };
 
@@ -130,7 +129,7 @@ allow rk1820_firmware_update_server transfer_proxy_socket:sock_file { create wri
 # Tool execution
 allow rk1820_firmware_update_server vendor_toolbox_exec:file { execute_no_trans };
 allow rk1820_firmware_update_server vendor_shell_exec:file { execute_no_trans };
-# allow rk1820_firmware_update_server npu_transfer_proxy_exec:file { execute execute_no_trans };
+# allow rk1820_firmware_update_server rknn3_transfer_proxy_exec:file { execute execute_no_trans };
 
 # GPU device access
 allow rk1820_firmware_update_server gpu_device:chr_file { open read write map ioctl };
@@ -150,6 +149,6 @@ allow rk1820_firmware_update_server idmap:file { read };
 # File type auto transition for transfer_proxy socket
 file_type_auto_trans(rk1820_firmware_update_server, socket_device, transfer_proxy_socket);
 
-# Additional permissions for npu_transfer_proxy interaction
-#allow rk1820_firmware_update_server npu_transfer_proxy:process { signal };
-#allow rk1820_firmware_update_server npu_transfer_proxy:fd use;
+# Additional permissions for rknn3_transfer_proxy interaction
+#allow rk1820_firmware_update_server rknn3_transfer_proxy:process { signal };
+#allow rk1820_firmware_update_server rknn3_transfer_proxy:fd use;
