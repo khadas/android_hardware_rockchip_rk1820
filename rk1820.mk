@@ -24,6 +24,7 @@ PRODUCT_PACKAGES += \
     upgrade_tool \
     rknn_upgrade_tool \
     update_img \
-    rknn3_transfer_proxy
+    rknn3_transfer_proxy \
+    rknn-smi
 
 endif
