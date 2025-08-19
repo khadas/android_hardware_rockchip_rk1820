@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-type rk1820_firmware_update_server, domain;
+type rk1820_firmware_update_server, domain, socket_between_core_and_vendor_violators;
 type rk1820_firmware_update_server_exec, exec_type, vendor_file_type, file_type;
 type hugetlbfs_t, fs_type, tmpfs_type;
 type vendor_rk1820_data_dir, file_type, data_file_type;
@@ -149,6 +149,8 @@ allow rk1820_firmware_update_server idmap:file { read };
 # File type auto transition for transfer_proxy socket
 file_type_auto_trans(rk1820_firmware_update_server, socket_device, transfer_proxy_socket);
 
+allow system_app transfer_proxy_socket:sock_file { write };
+allow system_app rk1820_firmware_update_server:unix_stream_socket { connectto };
 # Additional permissions for rknn3_transfer_proxy interaction
 #allow rk1820_firmware_update_server rknn3_transfer_proxy:process { signal };
 #allow rk1820_firmware_update_server rknn3_transfer_proxy:fd use;

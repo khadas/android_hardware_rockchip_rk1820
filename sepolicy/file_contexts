@@ -27,7 +27,7 @@
 /vendor/bin/lspci u:object_r:vendor_toolbox_exec:s0
 /vendor/bin/lsusb u:object_r:vendor_toolbox_exec:s0
 
-/dev/socket/transfer_proxy                      u:object_r:transfer_proxy_socket:s0
+/dev/socket/transfer_proxy.*                     u:object_r:transfer_proxy_socket:s0
 /dev/pcie-dev                                   u:object_r:pcie_device:s0
 
 /dev/hugepages(/.*)?          u:object_r:hugetlbfs_t:s0
