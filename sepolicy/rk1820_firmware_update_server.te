@@ -45,7 +45,7 @@ allow rk1820_firmware_update_server {
 }:file r_file_perms;
 
 allow rk1820_firmware_update_server vendor_rk1820_data_dir:dir {
-    write create add_name remove_name search create
+    write create add_name remove_name search
 };
 allow rk1820_firmware_update_server vendor_rk1820_data_file:file {
     create write unlink
@@ -60,8 +60,8 @@ allow rk1820_firmware_update_server pcie_device:chr_file { read write ioctl map 
 # USB device node access
 allow rk1820_firmware_update_server usb_device:chr_file { read write ioctl map open getattr };
 allow rk1820_firmware_update_server usb_device:dir { read open getattr search };
-allow rk1820_firmware_update_server sysfs_plat_usb:dir { read open getattr search };
-allow rk1820_firmware_update_server sysfs_plat_usb:file { open read write getattr };
+allow rk1820_firmware_update_server sysfs_usb:dir { read open getattr search };
+allow rk1820_firmware_update_server sysfs_usb:file { open read write getattr };
 allow rk1820_firmware_update_server device:dir { open read search };
 
 # USB sysfs access (use generic sysfs since sysfs_usb is not available)
@@ -88,13 +88,6 @@ allow rk1820_firmware_update_server sysfs_net:file r_file_perms;
 allow rk1820_firmware_update_server sysfs_net:lnk_file r_file_perms;
 allow rk1820_firmware_update_server sysfs_net:dir r_dir_perms;
 allow rk1820_firmware_update_server sysfs:dir { read open getattr };
-
-# USB device access
-allow rk1820_firmware_update_server usb_device:dir r_dir_perms;
-allow rk1820_firmware_update_server usb_device:chr_file rw_file_perms;
-allow rk1820_firmware_update_server sysfs_plat_usb:dir { read open getattr search };
-allow rk1820_firmware_update_server sysfs_plat_usb:file { open read write getattr };
-allow rk1820_firmware_update_server sysfs_bus_usb:dir { open read search };
 
 # TCP socket and network capabilities
 allow rk1820_firmware_update_server self:tcp_socket { create connect getopt setopt read write };
@@ -151,6 +144,3 @@ file_type_auto_trans(rk1820_firmware_update_server, socket_device, transfer_prox
 
 allow system_app transfer_proxy_socket:sock_file { write };
 allow system_app rk1820_firmware_update_server:unix_stream_socket { connectto };
-# Additional permissions for rknn3_transfer_proxy interaction
-#allow rk1820_firmware_update_server rknn3_transfer_proxy:process { signal };
-#allow rk1820_firmware_update_server rknn3_transfer_proxy:fd use;
