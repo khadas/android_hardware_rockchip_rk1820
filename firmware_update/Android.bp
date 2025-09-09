@@ -59,6 +59,17 @@ cc_prebuilt_binary {
     vendor: true,
 }
 
+cc_prebuilt_binary {
+    name: "rknn-console",
+    srcs: ["rknn-console"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
 prebuilt_etc {
     name: "update_img",
     vendor: true,
