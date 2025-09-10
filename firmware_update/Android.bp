@@ -70,11 +70,77 @@ cc_prebuilt_binary {
     vendor: true,
 }
 
+cc_prebuilt_binary {
+    name: "rknn3_model_test",
+    srcs: ["rknn3_model_test"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_binary {
+    name: "rknn3_session_test",
+    srcs: ["rknn3_session_test"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_binary {
+    name: "rknn3_transfer_proxy",
+    srcs: ["rknn3_transfer_proxy"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_binary {
+    name: "pcie_speed_test_rc",
+    srcs: ["pcie_speed_test_rc"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_binary {
+    name: "rkllm3-server",
+    srcs: ["rkllm3-server"],
+
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librknn3_api",
+    srcs: ["librknn3_api.so"],
+    vendor: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+}
+
 prebuilt_etc {
     name: "update_img",
     vendor: true,
     compile_multilib: "first",
-    src: "firmware/update.img",
+    src: "firmware/rknn3_rk1820.img",
     sub_dir: "rk1820",
     filename: "update.img",
 }

@@ -26,6 +26,11 @@ PRODUCT_PACKAGES += \
     update_img \
     rknn3_transfer_proxy \
     rknn-smi \
-    rknn-console
+    rknn-console \
+    librknn3_api \
+    rknn3_model_test \
+    rknn3_session_test \
+    rkllm3-server \
+    pcie_speed_test_rc
 
 endif
