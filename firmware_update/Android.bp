@@ -14,6 +14,20 @@
 // limitations under the License.
 //
 
+filegroup {
+    name: "init.rk1820_firmware_update_server.rc",
+    srcs: [
+        "init.rk1820_firmware_update_server.rc",
+    ],
+}
+
+filegroup {
+    name: "rknn_upgrade_tool",
+    srcs: [
+        "rknn_upgrade_tool",
+    ],
+}
+
 cc_prebuilt_binary {
     name: "pcie_upgrade_tool",
     srcs: ["pcie_upgrade_tool"],
@@ -121,6 +135,9 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
+    shared_libs: [
+        "librknn3_api",
+    ],
     check_elf_files: false,
     vendor: true,
 }
