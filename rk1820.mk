@@ -20,17 +20,6 @@ BOARD_SEPOLICY_DIRS += \
     hardware/rockchip/rk1820/sepolicy
 
 PRODUCT_PACKAGES += \
-    pcie_upgrade_tool \
-    upgrade_tool \
-    rknn_upgrade_tool \
-    update_img \
-    rknn3_transfer_proxy \
-    rknn-smi \
-    rknn-console \
-    librknn3_api \
-    rknn3_model_test \
-    rknn3_session_test \
-    rkllm3-server \
-    pcie_speed_test_rc
+    com.rockchip.rk182x
 
 endif
