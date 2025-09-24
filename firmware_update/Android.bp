@@ -69,6 +69,9 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
+    shared_libs: [
+        "liblog",
+    ],
     check_elf_files: false,
     vendor: true,
 }
@@ -137,6 +140,7 @@ cc_prebuilt_binary {
     },
     shared_libs: [
         "librknn3_api",
+        "liblog",
     ],
     check_elf_files: false,
     vendor: true,
